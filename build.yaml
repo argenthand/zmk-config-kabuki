@@ -1,12 +1,10 @@
-# GitHub Actions build matrix.
-# For now: a test build of Kabuki's 30-key layout for Narsil (Ferris Sweep, nice!nano v2),
-# so the layout can be test-driven before the Kabuki boards exist.
-# The Kabuki targets (XIAO nRF52840 + kabuki shield) are added once the PCB pin map is final.
+# GitHub Actions build matrix: Kabuki on two Seeed XIAO nRF52840s (left = central).
+# settings_reset clears stored Bluetooth pairings if a half needs a clean start.
 ---
 include:
-  - board: nice_nano_v2
-    shield: cradio_left
-  - board: nice_nano_v2
-    shield: cradio_right
-  - board: nice_nano_v2
+  - board: seeeduino_xiao_ble
+    shield: kabuki_left
+  - board: seeeduino_xiao_ble
+    shield: kabuki_right
+  - board: seeeduino_xiao_ble
     shield: settings_reset

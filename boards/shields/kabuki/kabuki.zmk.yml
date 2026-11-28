@@ -1,0 +1,12 @@
+file_format: "1"
+id: kabuki
+name: Kabuki
+type: shield
+url: https://github.com/argenthand/kabuki-keyboard
+requires: [seeed_xiao]
+features:
+  - keys
+  - encoder
+siblings:
+  - kabuki_left
+  - kabuki_right

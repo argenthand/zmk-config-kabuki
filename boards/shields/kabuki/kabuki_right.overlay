@@ -1,0 +1,27 @@
+#include "kabuki.dtsi"
+
+&default_transform {
+    col-offset = <4>;
+};
+
+/* Right pin map (research §10.2) */
+&kscan0 {
+    row-gpios
+        = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* R0 */
+        , <&xiao_d 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* R1 */
+        , <&xiao_d 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* R2 */
+        , <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   /* R3 */
+        ;
+    col-gpios
+        = <&xiao_d 3 GPIO_ACTIVE_HIGH>    /* C0 ring */
+        , <&xiao_d 4 GPIO_ACTIVE_HIGH>    /* C1 middle */
+        , <&xiao_d 9 GPIO_ACTIVE_HIGH>    /* C2 index */
+        , <&xiao_d 10 GPIO_ACTIVE_HIGH>   /* C3 inner */
+        ;
+};
+
+&right_encoder {
+    a-gpios = <&xiao_d 8 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    b-gpios = <&xiao_d 7 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+    status = "okay";
+};
