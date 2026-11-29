@@ -22,11 +22,11 @@
  *
  * Knobs (turn: clockwise / counter-clockwise; press):
  *   layer  left turn             left press   right turn          right press
- *   Base   scroll right / left   mute         scroll down / up    play-pause
+ *   Base   scroll right / left   copy         scroll down / up    paste
  *   Nav    redo / undo           shot→clip    volume up / down    Win shot
  *   Sym    zoom in / out         zoom reset   page down / up      middle click
- *   Num    up / down arrow       (Base)       (Base)              (Base)
- *   Fn     brightness up / down  (Base)       next / prev track   (Base)
+ *   Num    up / down arrow       (Base: copy) (Base)              (Base: paste)
+ *   Fn     brightness up / down  (Base: copy) next / prev track   (Base: paste)
  *   Sys    nothing               lock macOS   nothing             lock PC
  * If a knob turns the wrong way, swap the two values of its sensor-binding.
  */
@@ -185,16 +185,17 @@
             bindings = <&ltb SYM ESC>;
             layers = <BASE>;
         };
-        /* Birdie chords: vertical presses on the inner index columns */
+        /* Birdie chords: vertical one-finger presses on the index columns
+         * (moved from the inner columns f + m / ' + g, which sit right above the knobs) */
         combo_q {
             timeout-ms = <50>;
-            key-positions = <3 12>;   /* f + m */
+            key-positions = <2 11>;   /* d + h (index top + home; clear of the knob) */
             bindings = <&kp Q>;
             layers = <BASE>;
         };
         combo_x {
             timeout-ms = <50>;
-            key-positions = <4 13>;   /* ' + g */
+            key-positions = <5 14>;   /* w + c (index top + home; clear of the knob) */
             bindings = <&kp X>;
             layers = <BASE>;
         };
@@ -223,14 +224,15 @@
          *  t   s⌘   n⌥   h⌃    m   |  g   c⌃   a⌥   i⌘    e
          * v/SYS z    b    k   xx   | xx    y    ,    . j/SYS
          *          ⌫/⇧    r        | ␣/NAV  ⏎/⇧
-         * combos: d+f = Tab/NUM  '+w = Esc/SYM  f+m = q  '+g = x  both ⇧ thumbs = Caps Word
+         * combos: d+f = Tab/NUM  '+w = Esc/SYM  d+h = q  w+c = x  both ⇧ thumbs = Caps Word
+         * knob presses: left = copy, right = paste
          */
         base_layer {
             display-name = "Base";
             bindings = <
                 &kp L           &kp P           &kp D           &kp F  &kp SQT         &kp W           &kp O           &kp U
 &kp T           &hml LGUI S     &hml LALT N     &hml LCTRL H    &kp M  &kp G           &hmr RCTRL C    &hmr RALT A     &hmr RGUI I     &kp E
-&ltp SYS V      &kp Z           &kp B           &kp K           &kp C_MUTE  &kp C_PP        &kp Y           &kp COMMA       &kp DOT         &ltp SYS J
+&ltp SYS V      &kp Z           &kp B           &kp K           &kp S_COPY  &kp S_PASTE     &kp Y           &kp COMMA       &kp DOT         &ltp SYS J
                                                 &ts LSHFT BSPC  &kp R  &ltb NAV SPACE  &ts RSHFT RET
             >;
             sensor-bindings = <&enc_scroll_h &enc_scroll_v>;
