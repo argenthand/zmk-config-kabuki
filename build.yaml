@@ -8,3 +8,9 @@ include:
     shield: kabuki_right
   - board: seeeduino_xiao_ble
     shield: settings_reset
+  # Debug build: left half with USB logging (serial console over the USB cable).
+  # Flash only to debug; uses more battery. View: sudo cu -l /dev/tty.usbmodem*
+  - board: seeeduino_xiao_ble
+    shield: kabuki_left
+    snippet: zmk-usb-logging
+    artifact-name: kabuki_left_logging
